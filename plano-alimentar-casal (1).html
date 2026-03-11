@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano Alimentar — Evandro & Paloma</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --cream:#FAF7F2;
+  --warm:#F2EDE4;
+  --card:#FFFFFF;
+  --border:#E8E0D4;
+  --text:#2C2416;
+  --soft:#7A6E62;
+  --ev:#3D5A3E;      /* verde musgo */
+  --ev-bg:#EEF4EE;
+  --pa:#7B4A3A;      /* terracota */
+  --pa-bg:#F8EEEA;
+  --shared:#C4973A;  /* âmbar */
+  --shared-bg:#FDF6E8;
+  --warn-bg:#FFF4E6;
+  --warn:#B05A00;
+  --pill-r:100px;
+  --card-r:18px;
+}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ─── HEADER ─── */
+.hero{
+  background:var(--text);
+  padding:52px 24px 44px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 20% 60%, rgba(61,90,62,.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 40%, rgba(123,74,58,.28) 0%, transparent 50%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;}
+
+.hero-eyebrow{
+  font-family:'Nunito',sans-serif;
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.45);
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,10vw,72px);
+  font-weight:600;
+  color:#fff;
+  line-height:.95;
+  margin-bottom:6px;
+}
+.hero h1 .amp{
+  font-style:italic;
+  font-weight:400;
+  color:rgba(255,255,255,.4);
+  margin:0 6px;
+  font-size:.8em;
+}
+.hero-sub{
+  font-size:13px;
+  color:rgba(255,255,255,.38);
+  margin-top:14px;
+  font-weight:300;
+  letter-spacing:.5px;
+}
+
+/* ─── WHO STRIP ─── */
+.who{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--border);
+}
+.who-half{
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  font-weight:600;
+}
+.who-half:first-child{
+  background:var(--ev-bg);
+  border-right:1px solid var(--border);
+}
+.who-half:last-child{background:var(--pa-bg);}
+.who-dot{
+  width:9px;height:9px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.who-dot.e{background:var(--ev);}
+.who-dot.p{background:var(--pa);}
+.who-label{color:var(--soft);font-weight:400;font-size:11px;display:block;margin-top:1px;}
+
+/* ─── ALERTS ─── */
+.alerts{
+  background:var(--warn-bg);
+  border-bottom:1px solid #F0D4B0;
+  padding:12px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.alert{
+  font-size:12px;
+  color:var(--warn);
+  display:flex;
+  gap:7px;
+  line-height:1.45;
+  font-weight:600;
+}
+.alert::before{content:'↳';opacity:.6;}
+
+/* ─── TABS ─── */
+.tabs{
+  display:flex;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  flex-shrink:0;
+  padding:14px 18px 12px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--soft);
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:all .18s;
+  user-select:none;
+  letter-spacing:.3px;
+}
+.tab .sub{
+  display:block;
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-top:2px;
+  color:#B5ADA5;
+}
+.tab.active{color:var(--text);border-bottom-color:var(--shared);}
+.tab:hover{color:var(--text);}
+
+/* ─── MAIN ─── */
+main{
+  max-width:680px;
+  margin:0 auto;
+  padding:28px 16px 64px;
+}
+
+.panel{display:none;}
+.panel.active{display:flex;flex-direction:column;gap:14px;animation:rise .22s ease both;}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── DAY HEADER ─── */
+.day-hd{text-align:center;padding:4px 0 10px;}
+.day-hd h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  font-weight:600;
+  color:var(--text);
+}
+.day-hd p{font-size:12px;color:var(--soft);margin-top:4px;font-weight:400;}
+
+/* ─── HALF WARNING ─── */
+.hw{
+  background:var(--warn-bg);
+  border:1px solid #F0D4B0;
+  border-radius:12px;
+  padding:11px 16px;
+  font-size:13px;
+  color:var(--warn);
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* ─── PREP CHIP ROW ─── */
+.prep{
+  background:var(--shared-bg);
+  border:1px solid #EDD9A3;
+  border-radius:14px;
+  padding:13px 16px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+.prep-ico{font-size:20px;flex-shrink:0;margin-top:1px;}
+.prep-lbl{
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.8px;
+  color:var(--shared);
+  margin-bottom:7px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:5px;}
+.chip{
+  background:#fff;
+  border:1px solid #E8D9B8;
+  border-radius:var(--pill-r);
+  padding:3px 11px;
+  font-size:12px;
+  color:var(--text);
+  font-weight:600;
+}
+
+/* ─── MEAL CARD ─── */
+.meal{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--card-r);
+  overflow:hidden;
+  box-shadow:0 1px 8px rgba(0,0,0,.05);
+}
+
+.meal-hd{
+  padding:12px 18px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--warm);
+}
+.meal-name{
+  font-size:14px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--text);
+}
+.meal-time{
+  font-size:11px;
+  color:var(--soft);
+  background:rgba(255,255,255,.7);
+  border:1px solid var(--border);
+  padding:2px 10px;
+  border-radius:var(--pill-r);
+  font-weight:700;
+  white-space:nowrap;
+}
+
+/* ─── SPLIT INSIDE MEAL ─── */
+.split{display:grid;grid-template-columns:1fr 1fr;}
+.pcol{padding:14px 16px;}
+.pcol+.pcol{border-left:1px solid var(--border);}
+
+/* tag */
+.ptag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  margin-bottom:10px;
+  padding:3px 9px;
+  border-radius:var(--pill-r);
+}
+.ptag.e{background:var(--ev-bg);color:var(--ev);}
+.ptag.p{background:var(--pa-bg);color:var(--pa);}
+.ptag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* food lines */
+.fl{
+  font-size:13px;
+  line-height:1.75;
+  display:flex;
+  gap:6px;
+  align-items:baseline;
+}
+.qty{font-weight:700;color:var(--text);white-space:nowrap;flex-shrink:0;}
+.fd{color:var(--soft);font-size:12px;}
+
+/* shared note */
+.sn{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-top:9px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--shared);
+  background:var(--shared-bg);
+  border:1px solid #EDD9A3;
+  border-radius:8px;
+  padding:4px 10px;
+}
+
+/* full-width body */
+.mfull{padding:14px 16px;}
+
+/* free meal */
+.meal.free{border-color:#C4973A;}
+.meal.free .meal-hd{background:var(--shared-bg);}
+.free-body{padding:16px;font-size:14px;font-weight:700;color:#8A6200;line-height:1.5;}
+.free-body span{display:block;font-size:12px;font-weight:400;color:var(--soft);margin-top:5px;}
+
+/* ─── SUPPLEMENTS ─── */
+.supp{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--card-r);
+  overflow:hidden;
+  box-shadow:0 1px 8px rgba(0,0,0,.05);
+}
+.supp-hd{
+  padding:12px 18px;
+  background:#F0F5FF;
+  border-bottom:1px solid #D8E4FF;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:#3A5AB0;
+}
+.supp-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;}
+.sr{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--text);
+}
+.sr-ico{flex-shrink:0;font-size:15px;margin-top:1px;}
+.sr-name{font-weight:700;}
+.sr-dose{color:var(--soft);font-size:12px;display:block;margin-top:1px;}
+
+/* ─── WATER ─── */
+.water{
+  background:linear-gradient(135deg,#EEF6FF,#F0EFFF);
+  border:1px solid #D4E4F8;
+  border-radius:var(--card-r);
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.water-ico{font-size:28px;}
+.water-txt{font-size:13px;color:#1A5C9A;font-weight:700;line-height:1.5;}
+.water-txt span{display:block;font-size:12px;font-weight:400;color:#5A6090;margin-top:2px;}
+
+/* ─── MOBILE ─── */
+@media(max-width:500px){
+  .split{grid-template-columns:1fr;}
+  .pcol+.pcol{border-left:none;border-top:1px solid var(--border);}
+  .who-half{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 16px;}
+  main{padding:20px 12px 60px;}
+  .hero{padding:40px 16px 34px;}
+  .tab{padding:12px 14px 10px;}
+}
+
+/* ─── FOOTER ─── */
+footer{
+  text-align:center;
+  padding:28px 20px;
+  border-top:1px solid var(--border);
+  background:var(--warm);
+  font-size:12px;
+  color:var(--soft);
+  line-height:1.8;
+}
+footer strong{color:var(--text);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Plano Alimentar · Família</div>
+    <h1>Evandro<span class="amp">&</span>Paloma</h1>
+    <div class="hero-sub">Refeições sincronizadas · Uma opção por dia · Objetivo: emagrecimento</div>
+  </div>
+</div>
+
+<!-- WHO -->
+<div class="who">
+  <div class="who-half">
+    <div class="who-dot e"></div>
+    <div><strong>Evandro</strong><span class="who-label">Bitencourt · 5 ref. + treino 21:30</span></div>
+  </div>
+  <div class="who-half">
+    <div class="who-dot p"></div>
+    <div><strong>Paloma</strong><span class="who-label">Martina Dias · café / almoço / jantar</span></div>
+  </div>
+</div>
+
+<!-- ALERTS -->
+<div class="alerts">
+  <div class="alert">Terça, Quinta, Sábado e Domingo — Evandro: carboidratos pela metade</div>
+  <div class="alert">Domingo — Evandro: 5ª refeição = jantar livre com Paloma 🎉</div>
+  <div class="alert">Todo dia — 40 min aeróbico pós treino</div>
+</div>
+
+<!-- TABS -->
+<nav class="tabs">
+  <div class="tab active" onclick="show('seg',this)">Seg<span class="sub">Normal</span></div>
+  <div class="tab" onclick="show('ter',this)">Ter<span class="sub">↓ Carbo</span></div>
+  <div class="tab" onclick="show('qua',this)">Qua<span class="sub">Normal</span></div>
+  <div class="tab" onclick="show('qui',this)">Qui<span class="sub">↓ Carbo</span></div>
+  <div class="tab" onclick="show('sex',this)">Sex<span class="sub">Normal</span></div>
+  <div class="tab" onclick="show('sab',this)">Sáb<span class="sub">↓ Carbo</span></div>
+  <div class="tab" onclick="show('dom',this)">Dom<span class="sub">Livre 🎉</span></div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     SEGUNDA — Frango + Arroz + Ovo
+══════════════════════════════════════════ -->
+<div class="panel active" id="seg">
+  <div class="day-hd"><h2>Segunda-feira</h2><p>Dia normal · frango + arroz + ovo em comum</p></div>
+
+  <div class="prep"><div class="prep-ico">🍳</div><div>
+    <div class="prep-lbl">Preparo conjunto</div>
+    <div class="chips"><span class="chip">🍗 Frango grelhado</span><span class="chip">🍚 Arroz</span><span class="chip">🥚 Ovos</span><span class="chip">🥗 Salada</span></div>
+  </div></div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌅 Café da manhã</div><span class="meal-time">08:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">40g</span> aveia (shake)</div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">100g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">1 fatia</span> pão integral</div>
+        <div class="fl"><span class="qty">1</span> ovo cozido ou mexido</div>
+        <div class="fl"><span class="qty">1 xícara</span> café sem açúcar</div>
+        <div class="sn">☕ Café para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">☀️ Almoço</div><span class="meal-time">12:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">200g</span> arroz</div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada e legumes</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">100g</span> arroz integral</div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada à vontade</span></div>
+        <div class="sn">🍗 Mesma panela</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🕒 Lanche da tarde</div><span class="meal-time">15:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">20g</span> aveia</div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">50g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">160g</span> iogurte desnatado</div>
+        <div class="fl"><span class="qty">12 un</span> morango ou uva</div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="sn">🥛 Whey para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌇 4ª refeição</div><span class="meal-time">18:00 · Evandro</span></div>
+    <div class="mfull">
+      <div class="ptag e">Evandro</div>
+      <div class="fl"><span class="qty">100g</span> arroz</div>
+      <div class="fl"><span class="qty">120g</span> frango <span class="fd">(sobra do almoço)</span></div>
+      <div class="fl"><span class="qty">livre</span> <span class="fd">salada e legumes</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌙 Jantar / Pré-treino</div><span class="meal-time">21:30</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">150g</span> arroz</div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">100g</span> arroz integral</div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+        <div class="sn">🍗 Mesma panela</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="supp">
+    <div class="supp-hd">💊 Fármacos — Evandro</div>
+    <div class="supp-body">
+      <div class="sr"><div class="sr-ico">🌡️</div><div><div class="sr-name">Termogênico Abelhinha</div><div class="sr-dose">2 cápsulas pela manhã + 2 cápsulas antes do treino</div></div></div>
+      <div class="sr"><div class="sr-ico">🔵</div><div><div class="sr-name">Picolinato de Cromo 350mcg</div><div class="sr-dose">1 cápsula antes do café + 1 cápsula antes do almoço</div></div></div>
+      <div class="sr"><div class="sr-ico">🟠</div><div><div class="sr-name">Citrus Aurantium 500mg</div><div class="sr-dose">2 cápsulas antes do almoço + 2 cápsulas antes do jantar</div></div></div>
+      <div class="sr"><div class="sr-ico">🌶️</div><div><div class="sr-name">Capsiate 6mg</div><div class="sr-dose">1 cápsula ao acordar</div></div></div>
+    </div>
+  </div>
+
+  <div class="water">
+    <div class="water-ico">💧</div>
+    <div class="water-txt">4 litros de água + 1 litro chá cavalinha c/ hibisco<span>1g de sal por refeição</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TERÇA — ↓ Carbo · Atum + Batata
+══════════════════════════════════════════ -->
+<div class="panel" id="ter">
+  <div class="day-hd"><h2>Terça-feira</h2><p>Carboidratos na metade para Evandro · atum + batata em comum</p></div>
+  <div class="hw">⚠️ Evandro — carboidratos pela metade hoje</div>
+
+  <div class="prep"><div class="prep-ico">🐟</div><div>
+    <div class="prep-lbl">Preparo conjunto</div>
+    <div class="chips"><span class="chip">🐟 Atum</span><span class="chip">🥔 Batata inglesa</span><span class="chip">🥚 Ovos</span><span class="chip">🥗 Salada</span></div>
+  </div></div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌅 Café da manhã</div><span class="meal-time">08:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">20g</span> aveia <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">100g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">1 fatia</span> pão integral</div>
+        <div class="fl"><span class="qty">1</span> ovo cozido ou mexido</div>
+        <div class="fl"><span class="qty">1 xícara</span> café sem açúcar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">☀️ Almoço</div><span class="meal-time">12:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">100g</span> arroz <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">120g</span> atum em lata</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada e legumes</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">150g</span> batata inglesa</div>
+        <div class="fl"><span class="qty">110g</span> carne assada</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada à vontade</span></div>
+        <div class="sn">🥔 Batata cozida para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🕒 Lanche da tarde</div><span class="meal-time">15:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">10g</span> aveia <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">50g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">160g</span> iogurte desnatado</div>
+        <div class="fl"><span class="qty">12 un</span> morango</div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="sn">🥛 Whey para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌇 4ª refeição</div><span class="meal-time">18:00 · Evandro</span></div>
+    <div class="mfull">
+      <div class="ptag e">Evandro</div>
+      <div class="fl"><span class="qty">50g</span> arroz <span class="fd">(↓ metade)</span></div>
+      <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+      <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌙 Jantar / Pré-treino</div><span class="meal-time">21:30</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">75g</span> arroz <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> igual ao almoço</div>
+        <div class="fl"><span class="fd">ou escondidinho de frango</span></div>
+        <div class="sn">🍗 Frango para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="supp">
+    <div class="supp-hd">💊 Fármacos — Evandro</div>
+    <div class="supp-body">
+      <div class="sr"><div class="sr-ico">🌡️</div><div><div class="sr-name">Termogênico Abelhinha</div><div class="sr-dose">2 cápsulas manhã + 2 antes do treino</div></div></div>
+      <div class="sr"><div class="sr-ico">🔵</div><div><div class="sr-name">Picolinato de Cromo 350mcg</div><div class="sr-dose">1 antes do café + 1 antes do almoço</div></div></div>
+      <div class="sr"><div class="sr-ico">🟠</div><div><div class="sr-name">Citrus Aurantium 500mg</div><div class="sr-dose">2 antes do almoço + 2 antes do jantar</div></div></div>
+      <div class="sr"><div class="sr-ico">🌶️</div><div><div class="sr-name">Capsiate 6mg</div><div class="sr-dose">1 cápsula ao acordar</div></div></div>
+    </div>
+  </div>
+
+  <div class="water">
+    <div class="water-ico">💧</div>
+    <div class="water-txt">4 litros de água + 1 litro chá cavalinha c/ hibisco<span>1g de sal por refeição</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     QUARTA — Normal · Tilápia + Batata
+══════════════════════════════════════════ -->
+<div class="panel" id="qua">
+  <div class="day-hd"><h2>Quarta-feira</h2><p>Dia normal · tilápia + batata inglesa em comum</p></div>
+
+  <div class="prep"><div class="prep-ico">🐟</div><div>
+    <div class="prep-lbl">Preparo conjunto</div>
+    <div class="chips"><span class="chip">🐟 Tilápia grelhada</span><span class="chip">🥔 Batata inglesa</span><span class="chip">🥗 Salada</span><span class="chip">🍌 Banana</span></div>
+  </div></div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌅 Café da manhã</div><span class="meal-time">08:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">40g</span> aveia (panqueca)</div>
+        <div class="fl"><span class="qty">20g</span> whey + 1 ovo</div>
+        <div class="fl"><span class="qty">100g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> panqueca de banana</div>
+        <div class="fl"><span class="fd">receita e-book</span></div>
+        <div class="sn">🍌 Banana para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">☀️ Almoço</div><span class="meal-time">12:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">340g</span> batata inglesa</div>
+        <div class="fl"><span class="qty">120g</span> tilápia grelhada</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada e legumes</span></div>
+        <div class="sn">🐟 Tilápia para os dois</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">150g</span> batata inglesa</div>
+        <div class="fl"><span class="qty">120g</span> tilápia grelhada</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada à vontade</span></div>
+        <div class="sn">🥔 Mesma batata</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🕒 Lanche da tarde</div><span class="meal-time">15:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">20g</span> farinha de arroz</div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">50g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> bolinho de chocolate</div>
+        <div class="fl"><span class="fd">receita e-book</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌇 4ª refeição</div><span class="meal-time">18:00 · Evandro</span></div>
+    <div class="mfull">
+      <div class="ptag e">Evandro</div>
+      <div class="fl"><span class="qty">170g</span> batata inglesa <span class="fd">(sobra do almoço)</span></div>
+      <div class="fl"><span class="qty">120g</span> tilápia <span class="fd">(sobra do almoço)</span></div>
+      <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌙 Jantar / Pré-treino</div><span class="meal-time">21:30</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">250g</span> batata inglesa</div>
+        <div class="fl"><span class="qty">120g</span> tilápia grelhada</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> igual ao almoço</div>
+        <div class="fl"><span class="fd">tilápia + batata + salada</span></div>
+        <div class="sn">🐟 Mesma proteína</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="supp">
+    <div class="supp-hd">💊 Fármacos — Evandro</div>
+    <div class="supp-body">
+      <div class="sr"><div class="sr-ico">🌡️</div><div><div class="sr-name">Termogênico Abelhinha</div><div class="sr-dose">2 cápsulas manhã + 2 antes do treino</div></div></div>
+      <div class="sr"><div class="sr-ico">🔵</div><div><div class="sr-name">Picolinato de Cromo 350mcg</div><div class="sr-dose">1 antes do café + 1 antes do almoço</div></div></div>
+      <div class="sr"><div class="sr-ico">🟠</div><div><div class="sr-name">Citrus Aurantium 500mg</div><div class="sr-dose">2 antes do almoço + 2 antes do jantar</div></div></div>
+      <div class="sr"><div class="sr-ico">🌶️</div><div><div class="sr-name">Capsiate 6mg</div><div class="sr-dose">1 cápsula ao acordar</div></div></div>
+    </div>
+  </div>
+
+  <div class="water">
+    <div class="water-ico">💧</div>
+    <div class="water-txt">4 litros de água + 1 litro chá cavalinha c/ hibisco<span>1g de sal por refeição</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     QUINTA — ↓ Carbo · Carne + Aipim
+══════════════════════════════════════════ -->
+<div class="panel" id="qui">
+  <div class="day-hd"><h2>Quinta-feira</h2><p>Carboidratos na metade para Evandro · carne + aipim em comum</p></div>
+  <div class="hw">⚠️ Evandro — carboidratos pela metade hoje</div>
+
+  <div class="prep"><div class="prep-ico">🥩</div><div>
+    <div class="prep-lbl">Preparo conjunto</div>
+    <div class="chips"><span class="chip">🥩 Carne assada</span><span class="chip">🍠 Aipim cozido</span><span class="chip">🥗 Salada</span><span class="chip">🥚 Ovos</span></div>
+  </div></div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌅 Café da manhã</div><span class="meal-time">08:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">20g</span> aveia <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">100g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> crepioca</div>
+        <div class="fl"><span class="fd">receita e-book</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">☀️ Almoço</div><span class="meal-time">12:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">100g</span> aipim <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">120g</span> carne assada</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada e legumes</span></div>
+        <div class="sn">🥩 Mesma carne</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">90g</span> aipim cozido</div>
+        <div class="fl"><span class="qty">110g</span> carne assada</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada à vontade</span></div>
+        <div class="sn">🍠 Aipim para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🕒 Lanche da tarde</div><span class="meal-time">15:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">10g</span> aveia <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">160g</span> iogurte desnatado</div>
+        <div class="fl"><span class="qty">12 un</span> uva</div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="sn">🥛 Whey para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌇 4ª refeição</div><span class="meal-time">18:00 · Evandro</span></div>
+    <div class="mfull">
+      <div class="ptag e">Evandro</div>
+      <div class="fl"><span class="qty">50g</span> arroz <span class="fd">(↓ metade)</span></div>
+      <div class="fl"><span class="qty">120g</span> carne <span class="fd">(sobra do almoço)</span></div>
+      <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌙 Jantar / Pré-treino</div><span class="meal-time">21:30</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">75g</span> arroz <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">120g</span> carne assada</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> panqueca de carne</div>
+        <div class="fl"><span class="fd">receita e-book · carne já preparada</span></div>
+        <div class="sn">🥩 Aproveita a carne do dia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="supp">
+    <div class="supp-hd">💊 Fármacos — Evandro</div>
+    <div class="supp-body">
+      <div class="sr"><div class="sr-ico">🌡️</div><div><div class="sr-name">Termogênico Abelhinha</div><div class="sr-dose">2 cápsulas manhã + 2 antes do treino</div></div></div>
+      <div class="sr"><div class="sr-ico">🔵</div><div><div class="sr-name">Picolinato de Cromo 350mcg</div><div class="sr-dose">1 antes do café + 1 antes do almoço</div></div></div>
+      <div class="sr"><div class="sr-ico">🟠</div><div><div class="sr-name">Citrus Aurantium 500mg</div><div class="sr-dose">2 antes do almoço + 2 antes do jantar</div></div></div>
+      <div class="sr"><div class="sr-ico">🌶️</div><div><div class="sr-name">Capsiate 6mg</div><div class="sr-dose">1 cápsula ao acordar</div></div></div>
+    </div>
+  </div>
+
+  <div class="water">
+    <div class="water-ico">💧</div>
+    <div class="water-txt">4 litros de água + 1 litro chá cavalinha c/ hibisco<span>1g de sal por refeição</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SEXTA — Normal · Salmão + Arroz
+══════════════════════════════════════════ -->
+<div class="panel" id="sex">
+  <div class="day-hd"><h2>Sexta-feira</h2><p>Dia normal · salmão + arroz em comum</p></div>
+
+  <div class="prep"><div class="prep-ico">🐠</div><div>
+    <div class="prep-lbl">Preparo conjunto</div>
+    <div class="chips"><span class="chip">🐠 Salmão grelhado</span><span class="chip">🍚 Arroz</span><span class="chip">🥗 Salada</span><span class="chip">🥚 Ovos</span></div>
+  </div></div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌅 Café da manhã</div><span class="meal-time">08:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">40g</span> aveia (shake)</div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">100g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">1 fatia</span> pão integral</div>
+        <div class="fl"><span class="qty">1</span> ovo mexido</div>
+        <div class="fl"><span class="qty">1 xícara</span> café sem açúcar</div>
+        <div class="sn">☕ Café para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">☀️ Almoço</div><span class="meal-time">12:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">200g</span> arroz</div>
+        <div class="fl"><span class="qty">120g</span> salmão grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada e legumes</span></div>
+        <div class="sn">🐠 Salmão para os dois</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">100g</span> arroz integral</div>
+        <div class="fl"><span class="qty">120g</span> salmão grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada à vontade</span></div>
+        <div class="sn">🍚 Mesmo arroz</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🕒 Lanche da tarde</div><span class="meal-time">15:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">20g</span> aveia</div>
+        <div class="fl"><span class="qty">30g</span> whey</div>
+        <div class="fl"><span class="qty">50g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> sanduíche natural</div>
+        <div class="fl"><span class="fd">receita e-book</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌇 4ª refeição</div><span class="meal-time">18:00 · Evandro</span></div>
+    <div class="mfull">
+      <div class="ptag e">Evandro</div>
+      <div class="fl"><span class="qty">100g</span> arroz</div>
+      <div class="fl"><span class="qty">120g</span> salmão <span class="fd">(sobra do almoço)</span></div>
+      <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌙 Jantar / Pré-treino</div><span class="meal-time">21:30</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">150g</span> arroz</div>
+        <div class="fl"><span class="qty">120g</span> salmão grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> igual ao almoço</div>
+        <div class="fl"><span class="fd">salmão + arroz + salada</span></div>
+        <div class="sn">🐠 Salmão já grelhado</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="supp">
+    <div class="supp-hd">💊 Fármacos — Evandro</div>
+    <div class="supp-body">
+      <div class="sr"><div class="sr-ico">🌡️</div><div><div class="sr-name">Termogênico Abelhinha</div><div class="sr-dose">2 cápsulas manhã + 2 antes do treino</div></div></div>
+      <div class="sr"><div class="sr-ico">🔵</div><div><div class="sr-name">Picolinato de Cromo 350mcg</div><div class="sr-dose">1 antes do café + 1 antes do almoço</div></div></div>
+      <div class="sr"><div class="sr-ico">🟠</div><div><div class="sr-name">Citrus Aurantium 500mg</div><div class="sr-dose">2 antes do almoço + 2 antes do jantar</div></div></div>
+      <div class="sr"><div class="sr-ico">🌶️</div><div><div class="sr-name">Capsiate 6mg</div><div class="sr-dose">1 cápsula ao acordar</div></div></div>
+    </div>
+  </div>
+
+  <div class="water">
+    <div class="water-ico">💧</div>
+    <div class="water-txt">4 litros de água + 1 litro chá cavalinha c/ hibisco<span>1g de sal por refeição</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SÁBADO — ↓ Carbo · Frango + Macarrão
+══════════════════════════════════════════ -->
+<div class="panel" id="sab">
+  <div class="day-hd"><h2>Sábado</h2><p>Carboidratos na metade para Evandro · frango + macarrão em comum</p></div>
+  <div class="hw">⚠️ Evandro — carboidratos pela metade hoje</div>
+
+  <div class="prep"><div class="prep-ico">🍝</div><div>
+    <div class="prep-lbl">Preparo conjunto</div>
+    <div class="chips"><span class="chip">🍗 Frango grelhado</span><span class="chip">🍝 Macarrão</span><span class="chip">🥗 Salada</span></div>
+  </div></div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌅 Café da manhã</div><span class="meal-time">08:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">20g</span> aveia <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">100g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> panqueca de banana</div>
+        <div class="fl"><span class="fd">receita e-book</span></div>
+        <div class="sn">🍌 Banana para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">☀️ Almoço</div><span class="meal-time">12:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">80g</span> macarrão <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+        <div class="sn">🍗 Frango para os dois</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> frango + arroz + salada</div>
+        <div class="fl"><span class="fd">carboidrato à escolha</span></div>
+        <div class="sn">🍗 Mesma proteína</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🕒 Lanche da tarde</div><span class="meal-time">15:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">10g</span> aveia <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">30g</span> whey</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">160g</span> iogurte desnatado</div>
+        <div class="fl"><span class="qty">12 un</span> morango</div>
+        <div class="fl"><span class="qty">30g</span> whey</div>
+        <div class="sn">🥛 Whey para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌇 4ª refeição</div><span class="meal-time">18:00 · Evandro</span></div>
+    <div class="mfull">
+      <div class="ptag e">Evandro</div>
+      <div class="fl"><span class="qty">50g</span> arroz <span class="fd">(↓ metade)</span></div>
+      <div class="fl"><span class="qty">120g</span> frango <span class="fd">(sobra do almoço)</span></div>
+      <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌙 Jantar / Pré-treino</div><span class="meal-time">21:30</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">60g</span> macarrão <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">—</span> escondidinho de frango</div>
+        <div class="fl"><span class="fd">receita e-book</span></div>
+        <div class="sn">🍗 Frango já preparado</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="supp">
+    <div class="supp-hd">💊 Fármacos — Evandro</div>
+    <div class="supp-body">
+      <div class="sr"><div class="sr-ico">🌡️</div><div><div class="sr-name">Termogênico Abelhinha</div><div class="sr-dose">2 cápsulas manhã + 2 antes do treino</div></div></div>
+      <div class="sr"><div class="sr-ico">🔵</div><div><div class="sr-name">Picolinato de Cromo 350mcg</div><div class="sr-dose">1 antes do café + 1 antes do almoço</div></div></div>
+      <div class="sr"><div class="sr-ico">🟠</div><div><div class="sr-name">Citrus Aurantium 500mg</div><div class="sr-dose">2 antes do almoço + 2 antes do jantar</div></div></div>
+      <div class="sr"><div class="sr-ico">🌶️</div><div><div class="sr-name">Capsiate 6mg</div><div class="sr-dose">1 cápsula ao acordar</div></div></div>
+    </div>
+  </div>
+
+  <div class="water">
+    <div class="water-ico">💧</div>
+    <div class="water-txt">4 litros de água + 1 litro chá cavalinha c/ hibisco<span>1g de sal por refeição</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     DOMINGO — ↓ Carbo + JANTAR LIVRE
+══════════════════════════════════════════ -->
+<div class="panel" id="dom">
+  <div class="day-hd"><h2>Domingo</h2><p>Carboidratos na metade · jantar livre para os dois 🎉</p></div>
+  <div class="hw">⚠️ Evandro — carboidratos pela metade · Jantar = LIVRE — saiam juntos!</div>
+
+  <div class="prep"><div class="prep-ico">🎉</div><div>
+    <div class="prep-lbl">Dia especial</div>
+    <div class="chips"><span class="chip">🍗 Frango (almoço)</span><span class="chip">🥗 Salada</span><span class="chip">🍽️ Jantar livre juntos</span></div>
+  </div></div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌅 Café da manhã</div><span class="meal-time">08:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">20g</span> aveia <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">30g</span> whey protein</div>
+        <div class="fl"><span class="qty">100g</span> banana</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">1 fatia</span> pão integral</div>
+        <div class="fl"><span class="qty">1</span> ovo cozido</div>
+        <div class="fl"><span class="qty">1 xícara</span> café sem açúcar</div>
+        <div class="sn">☕ Café para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">☀️ Almoço</div><span class="meal-time">12:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">100g</span> arroz <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">100g</span> arroz integral</div>
+        <div class="fl"><span class="qty">120g</span> frango grelhado</div>
+        <div class="fl"><span class="qty">livre</span> <span class="fd">salada à vontade</span></div>
+        <div class="sn">🍗 Frango e arroz para os dois</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🕒 Lanche da tarde</div><span class="meal-time">15:00</span></div>
+    <div class="split">
+      <div class="pcol">
+        <div class="ptag e">Evandro</div>
+        <div class="fl"><span class="qty">10g</span> aveia <span class="fd">(↓ metade)</span></div>
+        <div class="fl"><span class="qty">30g</span> whey</div>
+      </div>
+      <div class="pcol">
+        <div class="ptag p">Paloma</div>
+        <div class="fl"><span class="qty">160g</span> iogurte desnatado</div>
+        <div class="fl"><span class="qty">—</span> fruta da estação</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hd"><div class="meal-name">🌇 4ª refeição</div><span class="meal-time">18:00 · Evandro</span></div>
+    <div class="mfull">
+      <div class="ptag e">Evandro</div>
+      <div class="fl"><span class="qty">50g</span> arroz <span class="fd">(↓ metade)</span></div>
+      <div class="fl"><span class="qty">120g</span> frango <span class="fd">(sobra do almoço)</span></div>
+      <div class="fl"><span class="qty">livre</span> <span class="fd">salada</span></div>
+    </div>
+  </div>
+
+  <div class="meal free">
+    <div class="meal-hd"><div class="meal-name">🎉 Jantar livre — juntos!</div><span class="meal-time">21:30</span></div>
+    <div class="free-body">
+      Saiam, peçam delivery ou cozinhem algo especial. 🥂
+      <span>O plano do Evandro prevê refeição livre no domingo à noite. Paloma aproveita junto!</span>
+    </div>
+  </div>
+
+  <div class="supp">
+    <div class="supp-hd">💊 Fármacos — Evandro</div>
+    <div class="supp-body">
+      <div class="sr"><div class="sr-ico">🌡️</div><div><div class="sr-name">Termogênico Abelhinha</div><div class="sr-dose">2 cápsulas manhã + 2 antes do treino</div></div></div>
+      <div class="sr"><div class="sr-ico">🔵</div><div><div class="sr-name">Picolinato de Cromo 350mcg</div><div class="sr-dose">1 antes do café + 1 antes do almoço</div></div></div>
+      <div class="sr"><div class="sr-ico">🟠</div><div><div class="sr-name">Citrus Aurantium 500mg</div><div class="sr-dose">2 antes do almoço + 2 antes do jantar</div></div></div>
+      <div class="sr"><div class="sr-ico">🌶️</div><div><div class="sr-name">Capsiate 6mg</div><div class="sr-dose">1 cápsula ao acordar</div></div></div>
+    </div>
+  </div>
+
+  <div class="water">
+    <div class="water-ico">💧</div>
+    <div class="water-txt">4 litros de água + 1 litro chá cavalinha c/ hibisco<span>1g de sal por refeição</span></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <strong>Evandro</strong> — Yan Bitencourt Personal Trainer &nbsp;·&nbsp; <strong>Paloma</strong> — Martina Dias Nutrição<br>
+  Siga sempre as orientações dos profissionais responsáveis por cada plano.
+</footer>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+}
+const days=['dom','seg','ter','qua','qui','sex','sab'];
+const today=days[new Date().getDay()];
+const el=document.querySelector(`.tab[onclick="show('${today}',this)"]`);
+if(el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(today).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
